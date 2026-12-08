@@ -11,8 +11,6 @@ import time
 from pathlib import Path
 
 from . import metrics, policy
-from .backends import REGISTRY
-from .workloads import WORKLOADS
 
 AGENT_PROMPT = """You are optimizing the launch schedule of one GPU kernel.
 You can act only through the tools of the `cakev` MCP server; no other tools are available.
@@ -59,6 +57,8 @@ def agent_prompt(arm: str) -> str:
 
 
 def write_task(run_dir: Path, config: dict) -> None:
+    from .workloads import WORKLOADS
+
     workload = dataclasses.replace(WORKLOADS[config["workload"]], target=config["target"]).describe()
     lines = [
         "# Task",
@@ -135,6 +135,8 @@ AGENTS = {"codex": codex_command, "claude": claude_command}
 
 
 def create_run(args: argparse.Namespace) -> Path:
+    from .workloads import WORKLOADS
+
     run_id = "%s-%s-%s-%s" % (args.workload, args.arm, args.agent, time.strftime("%Y%m%d-%H%M%S"))
     run_dir = (args.runs_dir / run_id).resolve()
     (run_dir / "public").mkdir(parents=True)
@@ -156,6 +158,9 @@ def create_run(args: argparse.Namespace) -> Path:
 
 
 def main() -> None:
+    from .backends import REGISTRY
+    from .workloads import WORKLOADS
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--agent", choices=sorted(AGENTS), required=True)
     parser.add_argument("--model", required=True)

@@ -80,6 +80,11 @@ authenticate in the same runtime. Access to the requested `gpt-6-luna` model is
 required. The launcher uses Codex App Server and records native tool and token
 events.
 
+Use a fresh experiment runtime without inherited Codex `config.toml`, `AGENTS.md`
+or agent-instruction files. The launcher checks for these before starting, so
+each condition receives the recorded experiment instructions. Authenticate in
+that runtime using the normal CLI login flow.
+
 ```bash
 npm install -g @openai/codex@0.174.0
 codex login --device-auth

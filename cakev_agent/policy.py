@@ -1,7 +1,11 @@
 from __future__ import annotations
 
-from .pipeline import CandidateResult
+from typing import TYPE_CHECKING
+
 from .types import Status
+
+if TYPE_CHECKING:
+    from .pipeline import CandidateResult
 
 # The arm is read only in this file (docs/design.md §3, rule 3).
 ARMS = ("A", "B", "C")
