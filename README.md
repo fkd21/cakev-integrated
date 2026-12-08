@@ -1,5 +1,7 @@
 # CAKE-V
 
+[![CPU checks](https://github.com/fkd21/cakev-integrated/actions/workflows/cpu.yml/badge.svg)](https://github.com/fkd21/cakev-integrated/actions/workflows/cpu.yml)
+
 CAKE-V is a CS 521 course project on verification-guided repair of GPU kernels.
 It connects the `cake-ir` compiler, numerical checks, the Volta verifier, and an
 agent through auditable MCP tools. The experiments distinguish verification as

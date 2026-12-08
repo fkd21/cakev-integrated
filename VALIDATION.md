@@ -56,13 +56,31 @@ the README. Install `mcp>=2.3` separately to include optional MCP server tests.
 GPU/nvcc tests and missing optional dependencies may be skipped. These tests
 validate code and protocols; they do not replace an actual GPU preflight.
 
-A fresh isolated Windows 11/Python 3.12.7 environment successfully installed
-`.[dev,report]`, the pinned compiler and MCP 2.3; `pip check` passed. Parser
-tests passed 14/14. The complete CPU suite stopped with seven collection errors
-because the pinned compiler imports POSIX `fcntl`; the compiler CLI was blocked
-for the same reason. This confirms Linux/WSL2 as the supported development path,
-not native Windows. The repository's Ubuntu CI runs the CPU suite and parser
-tests; its result is separate from the historical GPU validation above.
+The standalone source passed [Ubuntu CI](https://github.com/fkd21/cakev-integrated/actions/runs/47998080868)
+with Python 3.12 at commit `a24eeef14d1e6f90fcb43cd48bb4f52efb6eac72`:
+
+| Check | Result |
+|---|---|
+| Fresh dependency installation and `pip check` | Passed |
+| Compiler, repair loops and evidence tooling | **854 passed**, 18 GPU/nvcc tests deselected |
+| Volta output parser | **14 passed** |
+| CLI entry points and development-gate hashes | Passed |
+| Python wheel build | Passed |
+
+CPU checks made no model calls and executed no GPU kernels. Native Windows is
+not a supported compiler environment because the pinned dependency imports
+POSIX `fcntl`; use Linux or WSL2. The source release also corrects the renamed
+verifier worker module, includes the experiment tools/protocols in the wheel,
+and defers optional GPU imports when constructing agent commands.
+
+A separate clean checkout at `1dc936dfa1cd752b2a2a0988589df7d4a849f0c5`
+passed 16 focused parser/worker/launcher regression tests under WSL Ubuntu,
+Python 3.14.4, with no PyTorch installed. Its 251 tracked files were unchanged
+by validation. The rebuilt wheel was installed non-editably and checked from
+outside the repository: all four packages resolved to `site-packages`, the
+protocol and contract resources were available, and the console, audit and
+round entry points, development gate and `pip check` passed. The original
+GPU scaffold still requires its documented PyTorch extra.
 
 ## Evidence and history
 
