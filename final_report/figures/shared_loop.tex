@@ -1,0 +1,15 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/shared_loop.pdf}
+\caption{The shared repair loop. Each run uses one feedback policy; the planner,
+retained parents and budgets are common. Every executed edit, including an
+intermediate prefix, consumes one full evaluation. Search ends at the first
+verified repair or a budget limit.}
+\Description{A shared planner receives a task and seed, retains evaluated
+parents, and proposes short plans. The agent selects a plan for full
+compilation, numerical testing and verification. Verified repairs stop;
+failed evaluations return through one of three feedback policies: gate
+only, gate with diagnostic text, or gate with diagnostics and witness-based
+replay and filtering. All three return to the same planner.}
+\label{fig:shared-loop}
+\end{figure*}

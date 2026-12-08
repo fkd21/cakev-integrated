@@ -1,0 +1,16 @@
+{
+  "compiler": {
+    "path": ".",
+    "commit": "4567a024f704d99f56e451cbdb902bcf3bfa7a81"
+  },
+  "verifier": {
+    "path": "lusenzhao/CakeV",
+    "commit": "de096974f757f837c493efdc96b6c96b019f81a3"
+  },
+  "agent": {
+    "path": "Yuchen Zhao/cake-agent",
+    "commit": "5fbd2eb6b19cf1a12a4d49152060e71dbb79d6b4"
+  },
+  "cake_ir": "b0fc98aeff065e464e958c475fa607bdd8e3c686",
+  "volta": "c09155917ae45137c5535f4649982b8e51947e28"
+}

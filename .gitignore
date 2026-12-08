@@ -1,0 +1,44 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+# Scratch output of local runs. Collected runs worth keeping go in runs/.
+/results/
+runs/**/export/
+*.so
+*.egg-info/
+.pytest_cache/
+colab/
+
+.deps/
+third_party/
+CAKEV_integrated.zip
+
+# Local dependencies, generated deliveries, runtime configuration, and credentials.
+dist/
+/env.sh
+*.zip
+*.receipt.json
+*.manifest.json
+*.cpu_validation.json
+CAKEV_integrated*.ipynb
+.env
+.env.*
+!.env.example
+.codex/
+.claude/
+auth.json
+credentials*.json
+*.pem
+*.key
+
+# LaTeX build products (the checked-in figure PDFs remain visible).
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+final_report/final_report.pdf

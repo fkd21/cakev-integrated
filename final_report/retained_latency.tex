@@ -1,0 +1,24 @@
+\begin{table}[t]
+\caption{Median latency of the selected fixed-pool kernels ($\mu$s; T4,
+$N=127$). Each selection attains its policy's measured eligible minimum,
+including ties.}
+\label{tab:latency}
+\centering
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Policy & Addition & Multiplication & Selected correct\\
+\midrule
+A & 6.176 & 6.240 & Neither\\
+B & 6.208 & 6.240 & Both\\
+C & 6.224 & 6.240 & Both\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:latency} reports the selected kernels' measured latency.
+B/C choose among 18 verified candidates per kernel. Both A selections overrun
+the tail; its multiplication minimum ties a correct candidate. B/C addition
+differs by only 0.016~$\mu$s, with overlapping P10--P90 ranges. The practical
+benefit is selecting a valid kernel at comparable latency. These measurements
+come from one timing batch per policy; schedules, quantiles and timing reports
+are retained, but individual samples and independent retiming are unavailable.

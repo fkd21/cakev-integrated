@@ -1,0 +1,199 @@
+{
+  "schema": "cakev.paper-main-figures/v1",
+  "tasks": [
+    "dispatch_scatter",
+    "epilogue_readback",
+    "packet_sweep"
+  ],
+  "policies": [
+    {
+      "policy": "B_plan",
+      "sessions": 9,
+      "repaired": 6,
+      "full_evaluations": 35
+    },
+    {
+      "policy": "C_text",
+      "sessions": 9,
+      "repaired": 9,
+      "full_evaluations": 30
+    },
+    {
+      "policy": "C_filter",
+      "sessions": 9,
+      "repaired": 5,
+      "full_evaluations": 36
+    }
+  ],
+  "budget_full_evaluations_including_seed": 5,
+  "repeats_per_task": 3,
+  "target": "sm_75",
+  "gpu": "T4",
+  "dispatch_trace": {
+    "C_text": {
+      "repeats": [
+        1,
+        2
+      ],
+      "run_ids": [
+        "dispatch_scatter-C_text-r1-0f747e3f3681",
+        "dispatch_scatter-C_text-r2-e38f5652be9a"
+      ],
+      "nodes": [
+        {
+          "params": [
+            1,
+            2,
+            0
+          ],
+          "candidate_id": "2a6728d138e4",
+          "parent_candidate_id": null,
+          "full_evaluation_index": 0,
+          "call_sequence": 1,
+          "plan_step": 0,
+          "best_visited_distance": 3,
+          "remaining": 4
+        },
+        {
+          "params": [
+            0,
+            2,
+            0
+          ],
+          "candidate_id": "5763183c2ea2",
+          "parent_candidate_id": "2a6728d138e4",
+          "full_evaluation_index": 1,
+          "call_sequence": 2,
+          "plan_step": 0,
+          "best_visited_distance": 2,
+          "remaining": 3
+        },
+        {
+          "params": [
+            0,
+            1,
+            0
+          ],
+          "candidate_id": "f489b983489c",
+          "parent_candidate_id": "5763183c2ea2",
+          "full_evaluation_index": 2,
+          "call_sequence": 3,
+          "plan_step": 0,
+          "best_visited_distance": 1,
+          "remaining": 2
+        },
+        {
+          "params": [
+            0,
+            1,
+            2
+          ],
+          "candidate_id": "84bda973c0d6",
+          "parent_candidate_id": "f489b983489c",
+          "full_evaluation_index": 3,
+          "call_sequence": 3,
+          "plan_step": 1,
+          "best_visited_distance": 0,
+          "remaining": 1
+        }
+      ],
+      "repaired": true,
+      "full_evaluations": 4
+    },
+    "C_filter": {
+      "repeats": [
+        1,
+        2
+      ],
+      "run_ids": [
+        "dispatch_scatter-C_filter-r1-77f90f080533",
+        "dispatch_scatter-C_filter-r2-4a858e53c868"
+      ],
+      "nodes": [
+        {
+          "params": [
+            1,
+            2,
+            0
+          ],
+          "candidate_id": "2a6728d138e4",
+          "parent_candidate_id": null,
+          "full_evaluation_index": 0,
+          "call_sequence": 1,
+          "plan_step": 0,
+          "best_visited_distance": 3,
+          "remaining": 4
+        },
+        {
+          "params": [
+            0,
+            2,
+            0
+          ],
+          "candidate_id": "5763183c2ea2",
+          "parent_candidate_id": "2a6728d138e4",
+          "full_evaluation_index": 1,
+          "call_sequence": 2,
+          "plan_step": 0,
+          "best_visited_distance": 2,
+          "remaining": 3
+        },
+        {
+          "params": [
+            0,
+            0,
+            0
+          ],
+          "candidate_id": "27e3b2517eed",
+          "parent_candidate_id": "5763183c2ea2",
+          "full_evaluation_index": 2,
+          "call_sequence": 3,
+          "plan_step": 0,
+          "best_visited_distance": 2,
+          "remaining": 2
+        },
+        {
+          "params": [
+            2,
+            0,
+            0
+          ],
+          "candidate_id": "77569f08f87f",
+          "parent_candidate_id": "27e3b2517eed",
+          "full_evaluation_index": 3,
+          "call_sequence": 4,
+          "plan_step": 0,
+          "best_visited_distance": 2,
+          "remaining": 1
+        },
+        {
+          "params": [
+            0,
+            1,
+            0
+          ],
+          "candidate_id": "f489b983489c",
+          "parent_candidate_id": "5763183c2ea2",
+          "full_evaluation_index": 4,
+          "call_sequence": 5,
+          "plan_step": 0,
+          "best_visited_distance": 1,
+          "remaining": 0
+        }
+      ],
+      "repaired": false,
+      "full_evaluations": 5
+    }
+  },
+  "trace_facts": {
+    "both_detours_clear_two_known_witnesses_but_still_race": true,
+    "correct_two_edit_plan_remained_selectable_before_both_detours": true,
+    "last_filter_evaluation_branches_from_retained_second_node": true,
+    "text_last_two_edits_are_one_precommitted_plan": true
+  },
+  "source_sha256": {
+    "metrics": "37ad93faf0103d674cda802c049cf52a6f2dc2174fc65d06655e8db2622d22c2",
+    "cases": "85e8fccf72f77bdfc7631bdd9db9ac0896b8d737f098da84cebb857719006e50",
+    "interpretation": "bb60246f544b4746c7d34b9b4d4357732713dc18ebaa28d234171a75fa85ad5a"
+  }
+}

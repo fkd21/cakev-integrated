@@ -1,0 +1,4 @@
+# Keep scientific source hashes stable across Windows and Linux checkouts.
+* -text
+*.pdf binary
+*.png binary

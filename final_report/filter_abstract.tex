@@ -1,0 +1,15 @@
+CAKE-V combines sampled FP32 execution and PTX verification in an agent-driven
+GPU kernel compiler. We study two roles for verification: rejecting invalid
+candidates and guiding local code repair. In a fixed pool of 126 candidates,
+verification rejects all 54 faults missed by numerical tests while admitting
+the 36 correct programs. Repair experiments then test how diagnostic text,
+structured controllers and executable witnesses affect search. The final T4
+ablation gives three policies the same planner and budget across three new
+task structures. Gate-only feedback, diagnostic text and automatic evidence
+filtering repair 6/9, 9/9 and 5/9 sessions, using 35, 30 and 36 full evaluations.
+Filtering reduces eligible repair goals but adds 20\% more evaluations than
+diagnostic text, along with 393 witness replays. Failure analysis shows that
+clearing a known conflict can still leave other races, while a correct plan
+may remain available but unselected. The results establish the value of the
+verification gate and identify plan selection as the next challenge for
+turning diagnostics into cheaper repair.

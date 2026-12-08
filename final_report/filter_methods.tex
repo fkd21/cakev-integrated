@@ -1,0 +1,46 @@
+\section{Shared-Loop Ablation}
+\subsection{Tasks and Controls}
+The new structures implement residue dispatch (add), nested packet sweeps
+(multiply) and volatile output readbacks (add), each over 127 FP32 elements
+in one 128-thread CTA. All 63 preflight candidates pass numerical and
+source-level bounds checks; Volta reports 58 races and five equivalent
+programs (Table~\ref{tab:filter-tasks}). Templates, seeds and parameter
+domains are fixed before agent runs; correctness labels and distances
+remain private evaluation data.
+
+All policies share cached bounds preview, retained evaluated parents and
+deduplicated one/two-edit plan menus. Each edit changes one parameter.
+B\_plan receives gates, C\_text adds raw diagnostics, and C\_filter adds
+witness extraction, replay and filtering (Figure~\ref{fig:shared-loop}).
+The comparison between C\_filter and C\_text measures this mechanism and
+its derived public evidence under the same planner and budgets.
+
+\subsection{Evidence and Execution}
+A witness records source accesses and threads that conflict.
+Replay recomputes their addresses on a candidate. Ambiguous diagnostics
+add no constraint; persistent witnesses exclude an endpoint as a repair
+goal. Clearing a witness removes that exclusion, while selected candidates
+still receive full verification.
+
+Faulty one-edit prefixes remain selectable when another evaluation remains.
+For a two-edit plan, the agent commits both edits at once: the first prefix
+is fully evaluated, then evidence and the menu are refreshed. A newly
+persistent second endpoint is skipped when only one evaluation remains.
+Offline checks cover 1,278 replays and 232 terminal-only witness/budget paths,
+with zero correct-endpoint exclusions and zero losses of reachable repairs.
+
+\subsection{Budget and Outcomes}
+Three repeats per task/policy give 27 T4 sessions, with rotating policy order,
+using \texttt{gpt-6-luna} and Codex 0.174.0. Shared caps are five full
+evaluations including the seed, 24 charged tool calls, 256 source inspections,
+512 individual replays and 900 seconds. Compiler/runtime failures consume
+an evaluation; previews do not. Uncached bounds, extraction and
+candidate/witness-set checks consume inspections; replays are charged
+separately. Native usage updates enforce 300,000 input-plus-output tokens,
+including cached input once, with update-boundary overshoot recorded.
+Search stops at the first numerical pass with verifier equivalence.
+Score $S_F$ counts post-seed full evaluations and assigns four to failures.
+Task/repeat pairs compare repair rate, evaluations and resource costs.
+
+\input{figures/main_results.tex}
+\input{figures/dispatch_trace.tex}

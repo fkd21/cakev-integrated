@@ -1,0 +1,21 @@
+Verification prevents numerically plausible but invalid kernels from winning
+selection. Repair guidance additionally requires choosing a feasible edit
+sequence within budget. The controller studies show that recording more
+evidence does not automatically improve that choice. In the final ablation,
+diagnostic text performs best; witness filtering narrows goals but raises
+search cost. A useful next step is to prioritize complete plans by unresolved
+faults and remaining budget, while retaining productive parents.
+
+\paragraph{Scope.}
+The finite domains use pointwise, single-CTA kernels. The final study has
+three structures and three repeats per policy; repeats sample agent behavior,
+and T4/L4 reuse tasks. Compiler nodes are prewarmed; model randomness and
+service/cache conditions vary. Sampled FP32 tests complement Volta's real-arithmetic checks; these do not
+prove general IEEE equivalence.
+
+\paragraph{Reproducibility.}
+The source bundle retains all studies, traces and timing records. All 27
+final traces reconcile with durable ledgers after a uniform post hoc
+audit-parser correction treats optional \texttt{structuredContent:null}
+as absent. Original and corrected audits are retained; executed candidates
+and outcomes are unchanged.

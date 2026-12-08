@@ -1,0 +1,41 @@
+{
+  "schema": "cakev.contract/v1",
+  "kernel": "f32_add",
+  "description": "Out[i] = X[i] + Y[i] over a fixed-shape FP32 vector",
+  "op": "add",
+  "dtype": "f32",
+  "numel": 4194307,
+  "arguments": [
+    {"name": "X", "role": "input", "dtype": "f32", "shape": [4194307], "alignment": 16},
+    {"name": "Y", "role": "input", "dtype": "f32", "shape": [4194307], "alignment": 16},
+    {"name": "Out", "role": "output", "dtype": "f32", "shape": [4194307], "alignment": 16}
+  ],
+  "abi": {
+    "launcher": "cake_launch_f32_add",
+    "launcher_arguments": ["X", "Y", "Out", "stream"],
+    "kernel_parameters": ["X", "Y", "Out"],
+    "aliasing": "none",
+    "launch_is_async": true,
+    "return_code": "0 on accepted launch, otherwise a cudaError_t value"
+  },
+  "reference_schedule": {"threads": 256, "vector_width": 4},
+  "schedule_space": {
+    "threads": [32, 64, 128, 256, 512, 1024],
+    "vector_width": [1, 2, 4]
+  },
+  "numeric": {
+    "seed": 0,
+    "distribution": "standard_normal",
+    "output_poison": "nan",
+    "rtol": 1e-05,
+    "atol": 1e-06
+  },
+  "verification": {
+    "semantics": "real",
+    "reference_alignment": "same_cta_tile",
+    "ctas_to_check": "first_and_last",
+    "required_ptx_isa": "9.0",
+    "gate": "only 'equivalent' passes; timeout, unsupported, unknown and error fail closed"
+  },
+  "timing": {"warmup": 20, "iterations": 200, "flush_l2": true}
+}

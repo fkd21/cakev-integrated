@@ -1,0 +1,29 @@
+\paragraph{Dispatch: clearing a witness leaves other races.}
+Figure~\ref{fig:dispatch-trace} contrasts the matched r1/r2 trajectories.
+The failed C\_filter runs use their final evaluation to branch from
+$(0,2,0)$ to $(0,1,0)$.
+Both middle detours clear the two retained witnesses
+but still produce race reports. The correct two-edit plan remains available
+before those detours; matched C\_text runs select it and finish in four
+evaluations. After the third new evaluation, C\_filter's best retained
+parent is still two edits from repair with only one evaluation left.
+Witness clearance removed known conflicts, but did not identify a complete
+repair or prevent spending the budget on other faults.
+
+
+
+\paragraph{Packet: the correct plan remains unselected.}
+Every packet reconstruction is ambiguous. Its 12 menus retain all 128
+endpoint exposures, with zero witness replay or filtering. In the two failed
+runs, a correct one-edit plan is still available before the final choice,
+but the agent selects another branch. These runs account for four of the six
+extra evaluations while the filter is inactive. They expose the remaining
+plan-selection problem. The comparison also includes the policy's evidence
+presentation and uncontrolled model variation.
+
+\paragraph{Readback and prefix protection.}
+C\_filter contracts the readback menus but ties C\_text at three evaluations
+per session. Across the experiment, no selected plan uses a retained prefix
+with a known persisting witness, and no second step is filtered out.
+Prefix protection preserves options in the offline checks, but these runs
+do not exercise it as an online route to a cheaper repair.

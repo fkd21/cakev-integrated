@@ -1,0 +1,15 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/dispatch_trace.pdf}
+\caption{Dispatch repeats r1 and r2 follow the same trajectories within each
+policy. Tuples $(d_0,d_1,d_2)$ give destination offsets for the three
+thread-residue classes. C\_text commits its final two edits as one plan. C\_filter's detours
+clear known witnesses but still race; its final edit branches from a retained
+parent. Each candidate box is one charged full evaluation, including the seed.}
+\Description{Two aligned trajectories show five evaluation positions. C text
+moves from (1,2,0) to (0,2,0), then commits the plan through (0,1,0) to verified
+(0,1,2). C filter moves from (1,2,0) to (0,2,0), then takes two still-racing
+detours through (0,0,0) and (2,0,0). Its fifth evaluation branches from the
+retained (0,2,0) parent to (0,1,0) and exhausts the budget.}
+\label{fig:dispatch-trace}
+\end{figure*}

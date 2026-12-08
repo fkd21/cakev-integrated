@@ -1,0 +1,45 @@
+\section{From Verification to Repair Search}
+\subsection{Admission and Measured Latency}
+The fixed pool contains 126 candidates per policy: two kernels, nine schedules
+and seven rewrites, including 36 correct programs. Numerical tests reject
+36 faults but pass 54: 18 duplicate-store races, 18 tail overruns and 18
+rare-value faults. The rare-value faults fail at input 1024, while Volta
+conservatively returns \texttt{NOT\_CONCRETE} for their symbolic branch.
+A admits all 90 numerical passes; B/C admit only the 36 correct programs.
+\input{retained_latency.tex}
+
+\subsection{Local Repair and Controller Design}
+An initial 12-session pilot is easy: B/C each repair 4/4 runs at the first
+new candidate by removing the rewrite. Later tasks require several competing
+edits. Their scores count post-seed attempts to repair, with failure penalty
+four; random replay uses matching budgets and recorded real outcomes.
+
+\paragraph{Two-store tasks: 36 sessions.}
+An 18-node domain per kernel places seeds one or two edits from repair.
+A finds seven verified repairs but selects only one; B/C repair and select
+correctly in 12/12 and 11/12 runs. A/B/C scores are 2.58/1.50/1.67.
+Random replay repairs 2,177/4,000 (54.425\%; score 3.02).
+The failed C run retains a faulty guard and receives a barrier hint outside
+its legal edit space, motivating task-matched diagnostic prompts.
+
+\paragraph{Three-store tasks: 48 sessions.}
+Six binary parameters yield 64 nodes per kernel and seeds three or four edits
+from repair. B/C feedback is crossed with simple/v1 controllers; v1 records
+structured evidence and compares two alternatives. Both C groups receive
+task-matched hints. B-simple/C-simple/B-v1/C-v1 repair 12/12, 12/12, 9/12
+and 12/12, with scores 3.50/3.50/3.75/3.50. Every success uses minimum edits.
+Random replay repairs 49/4,000 (1.225\%; score 3.995).
+All three B-v1 failures record relevant evidence but choose or retain the
+wrong guard, exposing a gap between reasoning and edit selection.
+
+\paragraph{Six structures: 72 scheduled sessions.}
+Six 16-node templates add shared bounds screening and early stopping. V2
+adds compact state, parent-evidence acknowledgment and an optional queue.
+One B-simple service interruption leaves 71 valid sessions.
+B-simple/C-simple/B-v2/C-v2 repair 17/17, 16/18, 18/18 and 18/18 valid runs;
+scores are 3.06, 3.17, 3.06 and 3.06. Random replay repairs 708/6,000
+(11.8\%; score 3.919). C-v2/B-v2 tie on all 18 pairs, while C uses 7.8\%
+more output tokens and 6.4\% more observed time. All 26 source mappings name
+every editable parameter, and no agent uses the queue. Bounds screening
+saves 27 full evaluations. These results motivate candidate-specific
+witnesses and short plans that preserve progress across edits.

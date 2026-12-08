@@ -1,0 +1,37 @@
+\subsection{Executable Witnesses on T4 and L4}
+Three new 16-node structures add optional plan queries and direct edits.
+B receives gates, C\_text adds diagnostics, and C\_exec also retains
+replayable source conflicts. Each device runs 27 sessions; all 48 matched
+preflight nodes have the same outcomes: 36 races, six bounds violations
+and six equivalent programs.
+
+\begin{table}[t]
+\caption{Optional-planner study: nine sessions per policy/device. $S$ is
+mean post-seed attempts, with failure penalty four; Full totals evaluations
+including seeds.}
+\label{tab:retained-exec-results}
+\centering
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+GPU & Policy & Repaired & $S$ & Full\\
+\midrule
+T4 & B & 7/9 & 3.44 & 39\\
+ & C\_text & 8/9 & 3.56 & 34\\
+ & C\_exec & 9/9 & 3.22 & 33\\
+\midrule
+L4 & B & 5/9 & 3.44 & 37\\
+ & C\_text & 8/9 & 3.44 & 34\\
+ & C\_exec & 9/9 & 3.11 & 34\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+C\_exec repairs every run (Table~\ref{tab:retained-exec-results}), saving
+three attempts against C\_text per device but only one full evaluation on
+T4 and none on L4. All L4 attempt savings avoid cheap bounds blocks.
+Source inspections rise from 41 to 124 on T4 and 48 to 160 on L4.
+T4 replay occurs in only two sessions; L4's eight witness-bearing menus
+reduce 50 endpoint exposures to 16, while its additional halo repair uses
+retained progress and a direct edit. The final ablation therefore shares
+automatic planning across policies and uses bounds-safe tasks to test
+whether filtering reduces full evaluations.

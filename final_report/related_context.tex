@@ -1,0 +1,12 @@
+% Candidate related-work paragraph; include where the main narrative introduces feedback.
+Two earlier lines of work clarify the role of feedback in CAKE-V.
+GPUVerify analyzes CUDA and OpenCL kernels for data races and barrier
+divergence by reducing GPU verification to a sequential
+program~\cite{betts2012gpuverify}. This separates concurrency safety from
+agreement on sampled outputs. SKETCH uses counterexample-guided synthesis:
+a verifier supplies failing inputs that refine the constraints on subsequent
+candidates~\cite{solarlezama2006sketch}. CAKE-V studies a related loop in
+which an LLM chooses edits and replayed source witnesses restrict repair
+goals. Each witness captures a local conflict, while numerical tests and
+Volta determine final acceptance. GPUVerify and SKETCH serve as methodological
+context; our experiments execute the CAKE-V/Volta pipeline.

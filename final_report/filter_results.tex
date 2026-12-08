@@ -1,0 +1,55 @@
+\section{Shared-Loop Results}
+\subsection{Repair Success and Evaluation Cost}
+Diagnostic text performs best in the shared loop
+(Figure~\ref{fig:main-results}). C\_text repairs all nine sessions at minimum
+edit distance, compared with six repairs for B\_plan and five for C\_filter.
+Automatic filtering uses 36 full evaluations against C\_text's 30, an increase
+of 20\%. Four of nine matched pairs cost more under filtering and five tie;
+the mean paired score difference is $+2/3$. Mean $S_F$ scores are
+2.89, 2.33 and 3.00 for B\_plan, C\_text and C\_filter.
+
+
+
+All policies repair readback in three of three sessions. B\_plan also repairs
+dispatch twice and packet once. C\_filter fails dispatch repeats one and two,
+each costing one more evaluation than C\_text, and packet repeats one and two,
+each costing two more. All seven failed sessions exhaust the full-evaluation
+budget; other resource caps do not stop these runs. The 27 sessions complete
+101 full evaluations, with no cheap bounds blocks.
+
+\subsection{Resource Cost}
+Table~\ref{tab:filter-costs} shows the additional work behind filtering.
+C\_filter raises source inspections from 171 to 435 and performs 393 witness
+replays. Against C\_text, input tokens increase 20.1\%, output tokens 3.8\%
+and observed session time 17.3\%. Uncached input rises only 1.0\%, showing
+that much of the extra input is served from the cache. The smaller repair-goal
+menus therefore come with higher inspection work and higher full-evaluation
+cost in this experiment.
+
+\begin{table}[t]
+\caption{Mean resources per session. Input is in thousands of tokens and
+includes cached tokens; seconds measure agent session time.}
+\label{tab:filter-costs}
+\centering
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Policy & Inspect. & Replay & In (k) & Out & Sec.\\
+\midrule
+B\_plan & 19.44 & 0 & 123.9 & 729 & 45.17\\
+C\_text & 19.00 & 0 & 109.3 & 674 & 35.88\\
+C\_filter & 48.33 & 43.67 & 131.2 & 699 & 42.09\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+\subsection{Why Smaller Menus Did Not Improve Repair}
+The filter processes 31 diagnostic records, reconstructing 14 witnesses and
+abstaining 17 times. Across the resulting menus, eligible repair-goal
+exposures fall from 418 to 255. Retaining 78 known-fault prefix options leaves
+333 selectable entries. These totals count repeated menu appearances.
+The traces show how the budget is spent despite this contraction.
+
+\input{filter_cases.tex}

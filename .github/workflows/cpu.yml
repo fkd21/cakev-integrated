@@ -1,0 +1,35 @@
+name: CPU checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install CPU dependencies
+        run: python -m pip install -e '.[dev,report]' 'mcp>=2.3'
+      - name: Check installed dependencies
+        run: python -m pip check
+      - name: Test compiler, repair loops and evidence tooling
+        run: python -m pytest tests -q -m 'not gpu and not nvcc'
+      - name: Test Volta output parsing
+        run: python -m pytest upstream/verifier/tests/test_parse.py -q
+      - name: Check standalone entry points and development evidence
+        run: |
+          python -m cakev --help
+          python tools/run_filter_round.py --help
+          python -c "from tools.preflight_exec import verify_offline_gate; print(verify_offline_gate('exec_development_gate.json')['profile'])"
+      - name: Build installable package
+        run: python -m pip wheel --no-deps --wheel-dir dist .

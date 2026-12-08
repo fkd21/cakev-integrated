@@ -1,0 +1,95 @@
+\documentclass[sigplan,nonacm]{acmart}
+\settopmatter{printacmref=false,printfolios=true}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\acmYear{2026}
+\copyrightyear{2026}
+\title{CAKE-V: Verification-Guided Agentic GPU Kernel Compilation}
+\author{Kaidi Fu}
+\author{Lusen Zhao}
+\author{Yuchen Zhao}
+\affiliation{\institution{University of Illinois Urbana-Champaign}\city{Urbana}\state{Illinois}\country{USA}}
+\renewcommand{\shortauthors}{Fu, Zhao, and Zhao}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+\input{filter_abstract.tex}
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Sampled GPU tests can miss same-value write races and out-of-bounds accesses
+even when every requested output is correct. CAKE-V adds verification to
+an agent-driven compiler, asking both whether a candidate is acceptable and
+which edit should follow a failure. We build on CAKE's compiler-feedback
+organization~\cite{ye2026cake}, using the independent community
+\texttt{cake-ir} implementation~\cite{huang2026cakeir} and Volta's PTX
+checks~\cite{driscoll2026volta}. KernelBench provides complementary context
+for evaluating language-model kernels through correctness tests and
+timing~\cite{ouyang2025kernelbench}.
+
+\input{related_context.tex}
+
+Our contribution is a shared compilation/verification interface and a
+sequence of controlled repair experiments. A fixed candidate pool tests
+verification as an admission gate. Controller studies then motivate the
+final shared-loop ablation: all agents receive the same planner, while
+diagnostic feedback and automatic filtering vary. The gate rejects faults
+missed by numerical tests; diagnostic text performs best in the final repair
+study, whereas filtering narrows the goals but increases evaluation cost.
+
+\input{figures/shared_loop.tex}
+
+\section{System and Measurement}
+\subsection{Correctness Feedback}
+The kernels compute $\mathrm{Out}[i]=X[i]+Y[i]$ or $X[i]\times Y[i]$ over
+127 FP32 elements. A shared contract fixes shapes, argument order,
+non-aliasing and launch dimensions. The compiler emits a GPU library and
+PTX from the same specialized source. Volta compares the PTX with an
+independent reference over the same arrays and CTA tile. Launches use one
+CTA, matching the verifier's scope.
+
+Numerical tests compare all outputs with PyTorch on standard-normal inputs
+at tolerances $10^{-5}$ relative and $10^{-6}$ absolute; NaN initialization
+detects omitted stores. Numerical passes proceed to Volta. Only
+\texttt{equivalent} passes the gate; races, bounds violations, inequivalence
+and inconclusive outcomes are rejected. Policy A admits numerical passes
+and verifies privately for measurement. B also requires equivalence but
+exposes only pass/reject. C adds the verifier's diagnostic text.
+Figure~\ref{fig:shared-loop} shows the final shared controller.
+
+\subsection{Kernel Selection and Repair Cost}
+Fixed-pool selection minimizes the admitted candidates' median latency,
+using 20 warmup runs and 200 CUDA-event measurements. An L2 eviction buffer
+is cleared before each sample, outside the timed interval. Repair studies
+instead count search work: an \emph{attempt} is a charged proposal, whereas
+a \emph{full evaluation} enters compilation, execution and verification.
+A bounds preview can block an attempt before full evaluation. The
+six-structure and later studies stop at the first verified repair and
+disable kernel timing; tokens and agent session time are reported separately.
+
+The implementation combines \texttt{cakev}, \texttt{cakev\_verify} and
+\texttt{cakev\_agent}, pinning \texttt{cake-ir} to \texttt{b0fc98a} and Volta
+to \texttt{c091559}~\cite{volta2026implementation}. Codex calls MCP tools.
+Durable ledgers retain charged actions, feedback and artifacts.
+\input{retained_evidence.tex}
+\input{retained_exec_evidence.tex}
+\input{filter_methods.tex}
+\input{filter_task_table.tex}
+\input{filter_results.tex}
+
+\section{Discussion and Conclusion}
+\balance
+\input{filter_conclusion.tex}
+
+\paragraph{Contributions and AI assistance.}
+Kaidi Fu led compiler and lowering integration, Lusen Zhao led verifier
+integration, and Yuchen Zhao led the agent scaffold; integration and evaluation
+were shared. OpenAI Codex assisted with implementation, debugging, experiment
+orchestration and report preparation.
+
+\bibliographystyle{CAKEV-Reference-Format}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cakev"
+version = "0.1.0"
+description = "CAKE-V: verification-guided agentic GPU kernel compilation on top of cake-ir"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  # Pinned so IR digests, generated CUDA, and the lowering patches stay reproducible.
+  "cake-ir @ git+https://github.com/huangzhilin-hzl/cake-ir@b0fc98aeff065e464e958c475fa607bdd8e3c686",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# torch is preinstalled on Colab; install it yourself elsewhere (it is only needed for GPU runs).
+gpu = ["torch>=2.1"]
+dev = ["pytest>=7.4"]
+agent = ["mcp>=2.3", "torch>=2.1"]
+# Figures in `cakev report` (tables are written without it). Preinstalled on Colab.
+report = ["matplotlib>=3.5"]
+
+[project.scripts]
+cakev = "cakev.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cakev*", "tools"]
+
+[tool.setuptools.package-data]
+cakev = ["contracts/*.json"]
+tools = ["*.md"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "nvcc: needs the CUDA toolkit (nvcc) on PATH",
+  "gpu: needs a CUDA GPU visible to torch",
+]
