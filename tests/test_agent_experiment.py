@@ -222,7 +222,6 @@ def test_launcher_stops_before_next_paid_run_when_finish_missing(tmp_path, monke
 
 
 def test_shared_launcher_server_override_and_environment_allowlist(tmp_path, monkeypatch):
-    pytest.importorskip("cake_ir")
     from cakev_agent.launch import codex_command, claude_command, server_env
     (tmp_path / "private").mkdir()
     monkeypatch.setenv("VOLTA", "/runtime/volta")
